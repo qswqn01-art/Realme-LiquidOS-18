@@ -18,7 +18,7 @@ public class LiquidGlassView extends GLSurfaceView {
 
     private static class GlassRenderer implements GLSurfaceView.Renderer {
         private final Context context;
-        private int program, resolution, time;
+        private int program, resolution, time, surfaceWidth, surfaceHeight;
         private long start;
         private final FloatBuffer vertices = ByteBuffer.allocateDirect(8*4).order(ByteOrder.nativeOrder()).asFloatBuffer();
         GlassRenderer(Context c) {
@@ -43,11 +43,11 @@ public class LiquidGlassView extends GLSurfaceView {
             int s=GLES20.glCreateShader(type); GLES20.glShaderSource(s,src); GLES20.glCompileShader(s); return s;
         }
         public void onSurfaceChanged(javax.microedition.khronos.opengles.GL10 gl,int w,int h){
-            GLES20.glViewport(0,0,w,h);
+            surfaceWidth=w; surfaceHeight=h; GLES20.glViewport(0,0,w,h);
         }
         public void onDrawFrame(javax.microedition.khronos.opengles.GL10 gl){
             GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT); GLES20.glUseProgram(program);
-            GLES20.glUniform2f(resolution,getWidth(),getHeight());
+            GLES20.glUniform2f(resolution,Math.max(1,surfaceWidth),Math.max(1,surfaceHeight));
             GLES20.glUniform1f(time,(System.nanoTime()-start)/1_000_000_000f);
             int pos=GLES20.glGetAttribLocation(program,"a_position");
             GLES20.glEnableVertexAttribArray(pos); GLES20.glVertexAttribPointer(pos,2,GLES20.GL_FLOAT,false,0,vertices);
