@@ -26,7 +26,7 @@ public class MainActivity extends Activity {
         root.addView(title);
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("iOS Liquid Glass • 0.3.0 Alpha");
+        subtitle.setText("iOS Liquid Glass • 0.4.0 Alpha");
         subtitle.setTextColor(0xff9fb8d8);
         subtitle.setTextSize(14);
         root.addView(subtitle);
