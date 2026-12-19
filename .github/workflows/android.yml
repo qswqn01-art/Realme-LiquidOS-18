@@ -13,9 +13,12 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
       - name: Build debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: LiquidOS-18-0.2.0-alpha
+          name: LiquidOS-18-0.3.0-alpha
           path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
