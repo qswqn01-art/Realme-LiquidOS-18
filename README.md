@@ -1,27 +1,20 @@
-# Realme LiquidOS 18 — iOS Liquid Glass Edition
+# Realme LiquidOS 18 — OneFluid-inspired Realme UI edition
 
-**Current stage: 0.3.0-alpha (SystemUI discovery build)**
+**Version 0.4.0-alpha — GPU shader foundation**
 
-Target device: Realme Note 50 (RMX3834), Android 15 / Realme UI.
+Target: Realme Note 50 RMX3834, Android 15 / Realme UI, rooted + LSPosed.
 
-## What this build does
-- Registers as an LSPosed/Xposed module.
-- Runs only in `com.android.systemui`.
-- Safely records names of loaded SystemUI classes related to Quick Settings, notifications, volume, status bar and keyguard.
-- Keeps a small in-app visual preview.
+## Added in 0.4.0
+- Animated OpenGL ES 2.0 fragment shader (liquid_glass.frag).
+- Dedicated GLSurfaceView renderer for the live in-app GPU preview.
+- Realme porting notes and shader asset documentation.
+- LSPosed class discovery remains read-only.
 
-## What it does NOT do yet
-This build does **not** apply Liquid Glass styling to SystemUI. It does not yet change Quick Settings, notification cards, volume UI, blur, or animations. Class discovery is required first because Realme modifies AOSP SystemUI and guessed hooks can crash the interface.
+## Important limitations
+The animated shader currently renders inside the LiquidOS companion app only. It is not yet injected into Quick Settings, notifications, volume, lock screen or SurfaceFlinger. The LSPosed bridge still gathers real firmware class names. A SystemUI port must be implemented against the exact RMX3834 class/method signatures before enabling hooks.
 
-## Test procedure
-1. Build and install the latest APK.
-2. In LSPosed, enable LiquidOS 18 and include **System UI** (`com.android.systemui`) in its scope.
-3. Reboot the phone.
-4. Open Quick Settings, expand it fully, open notifications, and change volume once.
-5. Open LSPosed Manager → Logs and filter for `LiquidOS18_CLASS:`.
-6. Share those log lines. They identify the actual classes on this firmware and are used to implement version-specific visual hooks.
+## Build and test
+Build with GitHub Actions, install the new 0.4.0-alpha APK, open LiquidOS 18 and check the live animated GPU preview. Keep the LSPosed module enabled only for class discovery. Do not expect system-wide appearance changes in this build.
 
-If the module does not appear in LSPosed, confirm that the installed APK is the latest Actions artifact and that the manifest contains Xposed metadata.
-
-## Safety
-No SystemUI visual hooks are enabled in this diagnostic build. Keep a way to disable the module in LSPosed if later experimental builds cause problems.
+## Performance
+The preview uses a continuous OpenGL ES 2.0 render loop. On a 4 GB device, close the preview when not testing. This build intentionally avoids large dummy files: APK size is not a measure of shader quality or system integration.
