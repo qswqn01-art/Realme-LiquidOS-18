@@ -7,7 +7,7 @@
 
         <!-- Required metadata for LSPosed/Xposed module discovery -->
         <meta-data android:name="xposedmodule" android:value="true" />
-        <meta-data android:name="xposeddescription" android:value="LiquidOS 18 - Living Liquid Glass (Alpha)" />
+        <meta-data android:name="xposeddescription" android:value="LiquidOS 18 - Device Dashboard and Diagnostics" />
         <meta-data android:name="xposedminversion" android:value="93" />
 
         <activity android:name=".MainActivity" android:exported="true">
