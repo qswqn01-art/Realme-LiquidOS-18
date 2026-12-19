@@ -31,8 +31,21 @@ public class MainActivity extends Activity {
         subtitle.setTextSize(14);
         root.addView(subtitle);
 
+        TextView previewLabel = new TextView(this);
+        previewLabel.setText("\nLIVE GPU LIQUID GLASS ENGINE");
+        previewLabel.setTextColor(0xff8ce7ff);
+        previewLabel.setTextSize(12);
+        previewLabel.setTypeface(null, 1);
+        root.addView(previewLabel);
+
+        LiquidGlassView glassView = new LiquidGlassView(this);
+        LinearLayout.LayoutParams glassParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 360);
+        glassParams.topMargin = 12;
+        glassParams.bottomMargin = 18;
+        root.addView(glassView, glassParams);
+
         TextView status = new TextView(this);
-        status.setText("SYSTEMUI DISCOVERY BUILD");
+        status.setText("GPU LIQUID GLASS PREVIEW + SYSTEMUI DISCOVERY");
         status.setTextColor(0xff8ce7ff);
         status.setTextSize(12);
         status.setTypeface(null, 1);
@@ -40,7 +53,7 @@ public class MainActivity extends Activity {
         root.addView(status);
 
         TextView body = new TextView(this);
-        body.setText("This version identifies the real SystemUI classes used by your Realme Note 50. It does not apply the glass effect yet. We need these names before safely hooking Quick Settings, notifications and volume controls.");
+        body.setText("The live GPU preview uses an animated OpenGL ES fragment shader. It demonstrates moving liquid-glass forms and highlights inside this app. SystemUI effects are not enabled yet; firmware-specific hooks still require class discovery.");
         body.setTextColor(0xffe1e8f2);
         body.setTextSize(15);
         body.setLineSpacing(5, 1);
@@ -54,7 +67,7 @@ public class MainActivity extends Activity {
         root.addView(steps);
 
         TextView warning = new TextView(this);
-        warning.setText("\nSafety: no visual SystemUI hooks are active in this diagnostic version. Disable the module in LSPosed if anything behaves unexpectedly.");
+        warning.setText("\nSafety: the shader runs only inside this app. No SurfaceFlinger or SystemUI rendering is modified in this build.");
         warning.setTextColor(0xffffcf8a);
         warning.setTextSize(12);
         root.addView(warning);
